@@ -373,7 +373,10 @@ main() {
 
     # 加载工程自己定义的支持平台设置
     local custom_supported_platform_config=$GO_MOD_ROOT/scripts/supported_platforms.sh
-    [[ -f "$custom_supported_platform_config" ]] && source "$custom_supported_platform_config"
+    if [[ -f "$custom_supported_platform_config" ]]; then
+        # shellcheck source=/dev/null
+        source "$custom_supported_platform_config"
+    fi
 
     # echo
     info=$(
