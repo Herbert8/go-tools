@@ -243,8 +243,11 @@ $(PLATFORMS):
 	@os_arch=($(subst /, ,$@)) && \
 	echo "Building for OS=$${os_arch[0]} ARCH=$${os_arch[1]}" && \
 		GOOS=$${os_arch[0]} GOARCH=$${os_arch[1]} go build --ldflags="-s -w -X 'main.version=0.0.1' -X 'main.buildTime=$$(date +'%Y-%m-%d %H:%M:%S %z')'" -o $(BUILD_DIR)/$(APP_NAME)_$${os_arch[0]}_$${os_arch[1]} $(SRC_DIR) && \
-		eza -glF --time-style="+%Y-%m-%d %H:%M:%S %z" --group-directories-first --color-scale --color=auto "$(BUILD_DIR)/$(APP_NAME)_$${os_arch[0]}_$${os_arch[1]}" && \
+		eza -glBF --time-style="+%Y-%m-%d %H:%M:%S %z" --group-directories-first --color-scale --color=auto "$(BUILD_DIR)/$(APP_NAME)_$${os_arch[0]}_$${os_arch[1]}" && \
 		echo '------------------------------------------------------------------------------------------'
+
+run:
+	@go run --ldflags="-s -w -X 'main.version=0.0.1' -X 'main.buildTime=$$(date +'%Y-%m-%d %H:%M:%S %z')'" $(SRC_DIR)
 
 EOF
 
